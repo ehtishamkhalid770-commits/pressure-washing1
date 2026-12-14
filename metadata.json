@@ -1,0 +1,6 @@
+{
+  "name": "Linebacker Pressure Washing",
+  "description": "Precision high-pressure car washing, pH-neutral snow foam detailing, and SiO2 ceramic hydro-sealing built with kinetic scroll animations and an interactive wash configurator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

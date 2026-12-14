@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --lb-navy-950: #061322;
+  --lb-navy-900: #0b2038;
+  --lb-navy-800: #122e4d;
+  --lb-cyan: #00aeef;
+  --lb-cyan-hover: #0095cf;
+  --lb-ice: #7ee2ff;
+  --lb-canvas: #f5f9fc;
+  --lb-surface: #ffffff;
+  --lb-border: rgba(7, 23, 41, 0.09);
+  --lb-muted: #4b627b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--lb-canvas);
+    color: var(--lb-navy-950);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee smooth seamless keyframes */
+@keyframes lb-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-lb-marquee {
+  animation: lb-marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+/* Water stream shimmer along Before/After pressure curtain */
+@keyframes lb-water-stream {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.lb-pressure-curtain {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(126, 226, 255, 0.85) 25%,
+    rgba(0, 174, 239, 0.95) 50%,
+    rgba(255, 255, 255, 0.95) 75%,
+    rgba(126, 226, 255, 0.85) 100%
+  );
+  background-size: 100% 200%;
+  animation: lb-water-stream 0.9s linear infinite;
+}
+
+/* Realistic road grime & matte mud overlay for the Before/After scrubber */
+.lb-grime-patina {
+  background-image:
+    radial-gradient(ellipse 38% 18% at 24% 72%, rgba(76, 57, 36, 0.72), transparent 72%),
+    radial-gradient(ellipse 46% 22% at 60% 78%, rgba(89, 69, 46, 0.68), transparent 75%),
+    radial-gradient(ellipse 30% 16% at 84% 70%, rgba(71, 55, 39, 0.64), transparent 70%),
+    radial-gradient(circle 6px at 31% 65%, rgba(92, 72, 48, 0.75), transparent 100%),
+    radial-gradient(circle 4px at 42% 62%, rgba(92, 72, 48, 0.7), transparent 100%),
+    radial-gradient(circle 8px at 52% 68%, rgba(78, 60, 40, 0.7), transparent 100%),
+    radial-gradient(circle 5px at 68% 64%, rgba(92, 72, 48, 0.65), transparent 100%),
+    radial-gradient(circle 4px at 76% 60%, rgba(105, 84, 58, 0.62), transparent 100%),
+    linear-gradient(180deg, rgba(130, 122, 110, 0.16) 0%, rgba(96, 82, 65, 0.34) 55%, rgba(64, 48, 32, 0.62) 100%);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-lb-marquee,
+  .lb-pressure-curtain {
+    animation: none;
+  }
+}
